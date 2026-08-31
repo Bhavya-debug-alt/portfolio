@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Bhavya Bishnoi — AI / ML Engineer & Problem Solver. Building intelligent, scalable, and visually engaging digital experiences with an anti-gravity 3D aesthetic.">
+  <meta name="theme-color" content="#030611">
+  <meta property="og:title" content="Bhavya Bishnoi — AI / ML Engineer & Problem Solver">
+  <meta property="og:description" content="Building intelligent, scalable, and visually engaging digital experiences.">
+  <meta property="og:type" content="website">
+
+  <title>Bhavya Bishnoi — AI / ML Engineer & Problem Solver | Zero-G Portfolio</title>
+
+  <!-- Google Fonts Preconnect -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- Core CSS Stylesheets -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/glassmorphism.css">
+  <link rel="stylesheet" href="css/anti-gravity.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <!-- Favicon SVG -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2338bdf8'><path d='M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5'/></svg>">
+</head>
+<body>
+
+  <!-- Background Cosmic Environment -->
+  <div class="space-background" aria-hidden="true">
+    <canvas id="particle-canvas"></canvas>
+    <div class="space-grid"></div>
+    <div class="space-nebula nebula-1"></div>
+    <div class="space-nebula nebula-2"></div>
+    <div class="space-nebula nebula-3"></div>
+  </div>
+
+  <!-- Header Navigation -->
+  <header class="site-header" role="banner">
+    <div class="container header-container">
+      <a href="#hero" class="brand-logo" aria-label="Bhavya Bishnoi Home">
+        <div class="brand-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+            <polyline points="2 17 12 22 22 17"></polyline>
+            <polyline points="2 12 12 17 22 12"></polyline>
+          </svg>
+        </div>
+        <span>BHAVYA BISHNOI</span>
+        <span class="brand-tag">0G</span>
+      </a>
+
+      <nav class="nav-menu" role="navigation" aria-label="Main Navigation">
+        <a href="#hero" class="nav-link active">Home</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#experience" class="nav-link">Experience</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#contact" class="btn btn-primary" style="padding: 9px 20px; font-size: 0.85rem;">
+          Initialize Contact
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+        </a>
+        <button class="mobile-toggle" aria-label="Open Navigation Menu">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Menu -->
+  <div class="mobile-drawer-overlay"></div>
+  <aside class="mobile-drawer" aria-label="Mobile Navigation">
+    <div>
+      <div class="mobile-drawer-header">
+        <div class="brand-logo">
+          <div class="brand-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+              <polyline points="2 17 12 22 22 17"></polyline>
+              <polyline points="2 12 12 17 22 12"></polyline>
+            </svg>
+          </div>
+          <span>BHAVYA BISHNOI</span>
+        </div>
+        <button class="drawer-close-btn" aria-label="Close Menu">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+
+      <nav class="mobile-nav-links">
+        <a href="#hero" class="mobile-nav-link active">Home</a>
+        <a href="#about" class="mobile-nav-link">About</a>
+        <a href="#skills" class="mobile-nav-link">Skills</a>
+        <a href="#projects" class="mobile-nav-link">Projects</a>
+        <a href="#experience" class="mobile-nav-link">Experience</a>
+        <a href="#contact" class="mobile-nav-link">Contact</a>
+      </nav>
+    </div>
+
+    <div style="margin-top: 32px;">
+      <a href="#contact" class="btn btn-primary" style="width: 100%;">Get In Touch</a>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main id="main-content">
+
+    <!-- ======================================================================
+         HERO SECTION
+         ====================================================================== -->
+    <section id="hero" class="hero-section" aria-label="Hero Introduction">
+      <div class="container hero-grid">
+        <!-- Hero Introduction Content -->
+        <div class="hero-content reveal-init">
+          <div class="hero-status-pill">
+            <span class="badge-live">
+              <span class="pulse-dot"></span>
+              Available for Opportunities & High-Impact Roles
+            </span>
+          </div>
+
+          <span class="hero-title-prefix">// ZERO-GRAVITY DIGITAL ARCHITECT</span>
+          <h1 class="hero-name">BHAVYA BISHNOI</h1>
+          <div class="hero-headline">AI / ML Engineer & <span>Problem Solver</span></div>
+          
+          <p class="hero-description">
+            “Building intelligent, scalable, and visually engaging digital experiences.”
+          </p>
+
+          <div class="hero-cta-group">
+            <a href="#projects" class="btn btn-primary">
+              View Projects
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </a>
+            <a href="#contact" class="btn btn-secondary">
+              Contact Me
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+            </a>
+          </div>
+
+          <div class="hero-highlights">
+            <div class="hero-highlight-badge float-slow">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
+              AI &amp; ML Specialization
+            </div>
+            <div class="hero-highlight-badge float-medium float-delayed-1">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+              C++ DSA &amp; OOP
+            </div>
+            <div class="hero-highlight-badge float-fast float-delayed-2">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon></svg>
+              Web &amp; Database Systems
+            </div>
+          </div>
+        </div>
+
+        <!-- 3D Anti-Gravity Hero Visualization -->
+        <div class="hero-3d-visual reveal-init reveal-delay-2" data-parallax-depth="0.08">
+          <div id="hero-canvas-container" title="Interactive 3D Anti-Gravity Core (Drag / Click to Interact)">
+            <!-- Three.js renders here -->
+          </div>
+
+          <!-- Floating Orbiting HUD Widgets -->
+          <div class="hero-hud-card hud-card-1 float-medium">
+            <div class="hud-stat-num">8.60</div>
+            <div class="hud-stat-label">CGPA @ LPU</div>
+          </div>
+
+          <div class="hero-hud-card hud-card-2 float-slow float-delayed-2">
+            <div class="hud-stat-num">AI &amp; ML</div>
+            <div class="hud-stat-label">Core Specialization</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Metric Strip -->
+      <div class="container" style="margin-top: 48px;">
+        <div class="glass-panel metrics-strip reveal-init reveal-delay-3">
+          <div class="metric-item">
+            <span class="metric-value">8.60</span>
+            <span class="metric-label">CGPA @ Lovely Professional Univ.</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-value">3+</span>
+            <span class="metric-label">Featured Projects (NLP, Web, C++)</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-value">3</span>
+            <span class="metric-label">Industry &amp; Competition Certifications</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-value">100%</span>
+            <span class="metric-label">Core CS &amp; AI Curriculum Focus</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         ABOUT SECTION
+         ====================================================================== -->
+    <section id="about" class="section" aria-label="About Bhavya Bishnoi">
+      <div class="container">
+        <div class="section-header reveal-init">
+          <div class="section-tag">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+            Zero-G Profile
+          </div>
+          <h2 class="section-title">Computer Science &amp; Engineering (AI and ML)</h2>
+          <p class="section-description">
+            B.Tech student at Lovely Professional University with a strong academic foundation (CGPA: 8.60), hands-on NLP/ML project development, and rigorous C++ problem-solving.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <!-- Bio & Pillars Card -->
+          <div class="glass-card about-bio-card reveal-init">
+            <div class="about-bio-text">
+              <p>
+                Hi, I'm <strong style="color: #ffffff;">Bhavya Bishnoi</strong>. I am currently pursuing my Bachelor of Technology in <strong>Computer Science and Engineering (AI and ML)</strong> at <strong>Lovely Professional University, Phagwara, Punjab</strong> with a CGPA of <strong>8.60</strong>.
+              </p>
+              <p>
+                My technical interests span Natural Language Processing, Machine Learning classification algorithms (TF-IDF, SVM, Logistic Regression, BERT), Data Structures &amp; Algorithms in C++, Object-Oriented software design, and modern Web Development with relational/NoSQL databases.
+              </p>
+            </div>
+
+            <!-- 4 Engineering Pillars -->
+            <div class="about-pillars-grid">
+              <div class="about-pillar">
+                <div class="about-pillar-icon">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                </div>
+                <h4 class="about-pillar-title">Programming &amp; DSA</h4>
+                <p class="about-pillar-desc">Strong fundamentals in C/C++, Python, and SQL with rigorous data structure implementation.</p>
+              </div>
+
+              <div class="about-pillar">
+                <div class="about-pillar-icon">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
+                </div>
+                <h4 class="about-pillar-title">AI &amp; NLP Systems</h4>
+                <p class="about-pillar-desc">Text classification, BERT contextual representations, precision/recall metrics, and confidence scoring.</p>
+              </div>
+
+              <div class="about-pillar">
+                <div class="about-pillar-icon">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg>
+                </div>
+                <h4 class="about-pillar-title">Web &amp; Databases</h4>
+                <p class="about-pillar-desc">Responsive interfaces with HTML/CSS/JavaScript and backend data stores (MySQL, PL/SQL, MongoDB).</p>
+              </div>
+
+              <div class="about-pillar">
+                <div class="about-pillar-icon">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>
+                </div>
+                <h4 class="about-pillar-title">Core CS Concepts</h4>
+                <p class="about-pillar-desc">Solid grounding in Operating Systems, OOPS in C++, DBMS, and Computer Networks.</p>
+              </div>
+            </div>
+
+            <!-- Floating Badges Constellation strictly from CV -->
+            <div class="about-badges-wrapper">
+              <div class="badges-header">Technical Skills Constellation</div>
+              <div class="badges-cloud">
+                <span class="floating-badge float-slow">C / C++</span>
+                <span class="floating-badge float-medium float-delayed-1">Python</span>
+                <span class="floating-badge float-fast float-delayed-2">SQL</span>
+                <span class="floating-badge float-slow float-delayed-3">HTML5</span>
+                <span class="floating-badge float-medium">CSS3</span>
+                <span class="floating-badge float-fast float-delayed-1">JavaScript</span>
+                <span class="floating-badge float-slow float-delayed-2">MySQL</span>
+                <span class="floating-badge float-medium float-delayed-3">PL/SQL</span>
+                <span class="floating-badge float-fast">MongoDB</span>
+                <span class="floating-badge float-slow float-delayed-1">Power BI</span>
+                <span class="floating-badge float-medium float-delayed-2">Git &amp; GitHub</span>
+                <span class="floating-badge float-fast float-delayed-3">VSCode</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Command Terminal HUD -->
+          <div class="glass-card about-terminal-panel reveal-init reveal-delay-2">
+            <div class="terminal-header">
+              <div class="terminal-dots">
+                <span class="t-dot t-dot-red"></span>
+                <span class="t-dot t-dot-yellow"></span>
+                <span class="t-dot t-dot-green"></span>
+              </div>
+              <div class="terminal-title">bhavya@orbit-station: ~</div>
+              <div style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent-cyan);">zsh</div>
+            </div>
+
+            <div class="terminal-body">
+              <div class="terminal-line">
+                <span class="t-prompt">$</span> <span class="t-cmd">whoami</span><br>
+                <span class="t-val">Bhavya Bishnoi — B.Tech CSE (AI and ML)</span>
+              </div>
+
+              <div class="terminal-line">
+                <span class="t-prompt">$</span> <span class="t-cmd">cat education.json</span><br>
+                <span class="t-val">{</span><br>
+                &nbsp;&nbsp;<span class="t-highlight">"institution"</span>: <span class="t-val">"Lovely Professional University"</span>,<br>
+                &nbsp;&nbsp;<span class="t-highlight">"degree"</span>: <span class="t-val">"B.Tech CSE (AI and ML)"</span>,<br>
+                &nbsp;&nbsp;<span class="t-highlight">"cgpa"</span>: <span class="t-val">"8.60 / 10.0"</span>,<br>
+                &nbsp;&nbsp;<span class="t-highlight">"period"</span>: <span class="t-val">"Since Aug 2025"</span><br>
+                <span class="t-val">}</span>
+              </div>
+
+              <div class="terminal-line">
+                <span class="t-prompt">$</span> <span class="t-cmd">bhavya --skills</span><br>
+                <span class="t-val">✓ Languages: C/C++, Python, SQL</span><br>
+                <span class="t-val">✓ Web: HTML, CSS, JavaScript</span><br>
+                <span class="t-val">✓ Databases: MySQL, PL/SQL, MongoDB</span><br>
+                <span class="t-val">✓ Tools: Excel, Power BI, VSCode, Git, GitHub</span>
+              </div>
+
+              <div class="terminal-line" style="margin-bottom: 0;">
+                <span class="t-prompt">$</span> <span class="t-cmd">echo "Ready to initialize next project..."</span><br>
+                <span class="t-highlight">Ready to initialize next project...</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SKILLS SECTION
+         ====================================================================== -->
+    <section id="skills" class="section" aria-label="Technical Skills">
+      <div class="container">
+        <div class="section-header reveal-init">
+          <div class="section-tag">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
+            Verified Skill Set
+          </div>
+          <h2 class="section-title">Technical Skills &amp; Core Disciplines</h2>
+          <p class="section-description">
+            Curated strictly from academic training, certifications, and project experience across programming languages, web stacks, databases, and computer science fundamentals.
+          </p>
+        </div>
+
+        <!-- Category Selector Tabs -->
+        <div class="skills-category-tabs reveal-init">
+          <button class="skill-tab-btn active" data-skill-category="all">All Skills</button>
+          <button class="skill-tab-btn" data-skill-category="languages">Languages</button>
+          <button class="skill-tab-btn" data-skill-category="web">Web Development</button>
+          <button class="skill-tab-btn" data-skill-category="databases">Databases</button>
+          <button class="skill-tab-btn" data-skill-category="tools">Tools &amp; Platforms</button>
+          <button class="skill-tab-btn" data-skill-category="core">Core Concepts</button>
+          <button class="skill-tab-btn" data-skill-category="soft">Soft Skills</button>
+        </div>
+
+        <!-- Dynamic Skills Grid -->
+        <div id="skills-grid-container" class="skills-grid">
+          <!-- Populated dynamically by main.js from PORTFOLIO_DATA.skills -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PROJECTS SECTION (CV Projects)
+         ====================================================================== -->
+    <section id="projects" class="section" aria-label="Featured Projects">
+      <div class="container">
+        <div class="section-header reveal-init">
+          <div class="section-tag">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+            Featured Projects
+          </div>
+          <h2 class="section-title">Featured Projects &amp; Implementations</h2>
+          <p class="section-description">
+            Academic and personal engineering projects spanning Natural Language Processing classification, interactive Web Development, and C++ Object-Oriented gameplay concepts.
+          </p>
+        </div>
+
+        <!-- Projects Filter Pills -->
+        <div class="projects-filter-bar reveal-init">
+          <button class="filter-pill active" data-filter="all">All Projects (3)</button>
+          <button class="filter-pill" data-filter="ai">AI / NLP</button>
+          <button class="filter-pill" data-filter="web">Web Development</button>
+          <button class="filter-pill" data-filter="cpp">C++ &amp; DSA</button>
+        </div>
+
+        <!-- Dynamic Projects Grid -->
+        <div id="projects-grid-container" class="projects-grid">
+          <!-- Populated dynamically by main.js from PORTFOLIO_DATA.projects -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TRAINING & EDUCATION TIMELINE
+         ====================================================================== -->
+    <section id="experience" class="section" aria-label="Training & Education">
+      <div class="container">
+        <div class="section-header reveal-init">
+          <div class="section-tag">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 14 14"></polyline></svg>
+            Trajectory Timeline
+          </div>
+          <h2 class="section-title">Training &amp; Academic Roadmap</h2>
+          <p class="section-description">
+            University education at Lovely Professional University, specialized C++ DSA/OOP training, and academic background.
+          </p>
+        </div>
+
+        <!-- Floating Timeline Wrap -->
+        <div id="timeline-container" class="timeline-wrap">
+          <!-- Populated dynamically by main.js from PORTFOLIO_DATA.trainingAndEducation -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         CERTIFICATES & ACHIEVEMENTS
+         ====================================================================== -->
+    <section id="achievements" class="section" aria-label="Certificates and Achievements">
+      <div class="container">
+        <div class="section-header reveal-init">
+          <div class="section-tag">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="7"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></svg>
+            Command Badges
+          </div>
+          <h2 class="section-title">Certificates &amp; Achievements</h2>
+          <p class="section-description">
+            Official certifications from Saylor Academy, Infosys, and Weinnova8, alongside hackathons, coding events, and community projects.
+          </p>
+        </div>
+
+        <!-- Dynamic Achievements Grid -->
+        <div id="achievements-container" class="achievements-grid">
+          <!-- Populated dynamically by main.js from PORTFOLIO_DATA.certificates & achievements -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         CONTACT SECTION (Floating Command Center)
+         ====================================================================== -->
+    <section id="contact" class="section" aria-label="Contact Bhavya Bishnoi">
+      <div class="container">
+        <div class="section-header reveal-init">
+          <div class="section-tag">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+            Command Center
+          </div>
+          <h2 class="section-title">Let’s Build Something Great</h2>
+          <p class="section-description">
+            Have a project in mind, an innovative role to discuss, or looking for a technical partner? Send a transmission below.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <!-- Contact Info & Quick Actions -->
+          <div class="glass-card contact-info-card reveal-init">
+            <div>
+              <h3 class="contact-headline">Initialize Direct Communications</h3>
+              <p class="contact-subtext" style="margin-top: 12px;">
+                I am currently open to high-impact AI / ML engineering roles, intelligent systems consultancy, and collaborative ventures.
+              </p>
+            </div>
+
+            <div class="contact-quick-actions">
+              <!-- Direct Email Pill with Copy Button -->
+              <div class="contact-action-item">
+                <div class="contact-action-left">
+                  <div class="contact-action-icon">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                  </div>
+                  <div>
+                    <div class="contact-action-label">PRIMARY EMAIL</div>
+                    <div class="contact-action-value">bhavyabishnoi00029@gmail.com</div>
+                  </div>
+                </div>
+                <button id="copy-email-btn" class="copy-btn" aria-label="Copy email address to clipboard">Copy</button>
+              </div>
+
+              <!-- Direct Phone Pill with Call and Copy Button -->
+              <div class="contact-action-item">
+                <div class="contact-action-left">
+                  <div class="contact-action-icon">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                  </div>
+                  <div>
+                    <div class="contact-action-label">PHONE / DIRECT LINE</div>
+                    <a href="tel:+919509181035" class="contact-action-value" style="text-decoration: none;">+91 95091 81035</a>
+                  </div>
+                </div>
+                <div style="display: flex; gap: 6px;">
+                  <a href="tel:+919509181035" class="copy-btn" aria-label="Call phone number" style="text-decoration: none; display: inline-flex; align-items: center;">Call</a>
+                  <button id="copy-phone-btn" class="copy-btn" aria-label="Copy phone number to clipboard">Copy</button>
+                </div>
+              </div>
+
+              <!-- GitHub Profile Pill -->
+              <a href="https://github.com/Bhavya-debug-alt" target="_blank" rel="noopener noreferrer" class="contact-action-item">
+                <div class="contact-action-left">
+                  <div class="contact-action-icon">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                  </div>
+                  <div>
+                    <div class="contact-action-label">GITHUB REPOSITORIES</div>
+                    <div class="contact-action-value">github.com/Bhavya-debug-alt</div>
+                  </div>
+                </div>
+                <span class="contact-action-label" style="color: var(--accent-cyan);">Explore ↗</span>
+              </a>
+
+              <!-- LinkedIn Profile Pill -->
+              <a href="https://www.linkedin.com/in/bhavya-bishnoi-481908390" target="_blank" rel="noopener noreferrer" class="contact-action-item">
+                <div class="contact-action-left">
+                  <div class="contact-action-icon">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                  </div>
+                  <div>
+                    <div class="contact-action-label">PROFESSIONAL NETWORK</div>
+                    <div class="contact-action-value">linkedin.com/in/bhavya-bishnoi-481908390</div>
+                  </div>
+                </div>
+                <span class="contact-action-label" style="color: var(--accent-cyan);">Connect ↗</span>
+              </a>
+            </div>
+
+            <div style="margin-top: auto;">
+              <span class="badge-live" style="font-size: 0.8rem;">
+                <span class="pulse-dot"></span> Response Time: &lt; 24 Hours
+              </span>
+            </div>
+          </div>
+
+          <!-- Contact Interactive Form -->
+          <div class="glass-card contact-form-card reveal-init reveal-delay-2">
+            <form id="contact-form" autocomplete="off">
+              <div class="form-group">
+                <label for="contact-name" class="form-label">Your Name</label>
+                <input type="text" id="contact-name" class="glass-input" placeholder="e.g. Alex Morgan" required>
+              </div>
+
+              <div class="form-group">
+                <label for="contact-email" class="form-label">Your Email Address</label>
+                <input type="email" id="contact-email" class="glass-input" placeholder="alex@company.com" required>
+              </div>
+
+              <div class="form-group">
+                <label for="contact-subject" class="form-label">Subject / Purpose</label>
+                <input type="text" id="contact-subject" class="glass-input" placeholder="e.g. Project Collaboration / Engineering Role">
+              </div>
+
+              <div class="form-group">
+                <label for="contact-message" class="form-label">Transmission Message</label>
+                <textarea id="contact-message" class="glass-textarea" placeholder="Describe the problem, goals, timeline, or discussion topic..." required></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="width: 100%; padding: 15px;">
+                Transmit Transmission
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+              </button>
+
+              <div id="form-feedback" class="form-feedback" role="alert"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ======================================================================
+       PROJECT DETAILS MODAL DIALOG
+       ====================================================================== -->
+  <div id="project-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <button class="modal-close-btn" aria-label="Close project details">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+      <div id="modal-details-content">
+        <!-- Injected dynamically by main.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       GRAVITY MODE CONTROLLER (Floating Widget)
+       ====================================================================== -->
+  <aside class="gravity-controller" aria-label="Anti-Gravity Visual Controls">
+    <span style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-muted); padding-left: 6px;">MODE:</span>
+    <button class="gravity-btn active" data-gravity-mode="zero-g" title="Floaty weightless particle movement">Zero-G</button>
+    <button class="gravity-btn" data-gravity-mode="hyper" title="Accelerated warp speed flow">Hyper</button>
+    <button class="gravity-btn" data-gravity-mode="stabilized" title="Static calm starlight">Stabilized</button>
+  </aside>
+
+  <!-- ======================================================================
+       FOOTER
+       ====================================================================== -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-brand">BHAVYA BISHNOI // 0G ARCHITECT</div>
+        <div class="footer-note">Designed &amp; Engineered in Zero Gravity • 60 FPS Fluid UI</div>
+      </div>
+
+      <div style="display: flex; align-items: center; gap: 16px;">
+        <span class="status-badge" style="font-size: 0.75rem;">
+          <span class="badge-icon"></span> All Systems Operational
+        </span>
+        <button id="back-to-top" class="back-to-top-btn" aria-label="Scroll to top of page">
+          <span>Top</span>
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Three.js CDN for 3D Hero Scene -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <!-- Modular Scripts -->
+  <script src="js/projects-data.js"></script>
+  <script src="js/particle-background.js"></script>
+  <script src="js/three-scene.js"></script>
+  <script src="js/anti-gravity.js"></script>
+  <script src="js/cursor.js"></script>
+  <script src="js/main.js"></script>
+
+</body>
+</html>
