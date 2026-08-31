@@ -549,6 +549,56 @@
   flex-grow: 1;
 }
 
+.terminal-chips-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px 16px;
+  background: rgba(3, 6, 17, 0.6);
+  border-bottom: 1px solid rgba(56, 189, 248, 0.1);
+}
+
+.t-chip {
+  background: rgba(56, 189, 248, 0.08);
+  border: 1px solid rgba(56, 189, 248, 0.2);
+  color: var(--accent-cyan);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 3px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.t-chip:hover {
+  background: rgba(56, 189, 248, 0.2);
+  border-color: var(--accent-cyan);
+  color: #ffffff;
+}
+
+.terminal-interactive-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.terminal-cli-input {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #38bdf8;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  width: 100%;
+  caret-color: #38bdf8;
+}
+
+.terminal-cli-input::placeholder {
+  color: rgba(148, 163, 184, 0.4);
+  font-size: 0.8rem;
+}
+
 .terminal-line {
   margin-bottom: 12px;
 }

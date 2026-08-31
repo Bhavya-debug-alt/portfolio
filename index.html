@@ -285,44 +285,63 @@
           </div>
 
           <!-- Interactive Command Terminal HUD -->
-          <div class="glass-card about-terminal-panel reveal-init reveal-delay-2">
+          <div class="glass-card about-terminal-panel reveal-init reveal-delay-2" id="about-terminal">
             <div class="terminal-header">
               <div class="terminal-dots">
                 <span class="t-dot t-dot-red"></span>
                 <span class="t-dot t-dot-yellow"></span>
                 <span class="t-dot t-dot-green"></span>
               </div>
-              <div class="terminal-title">bhavya@orbit-station: ~</div>
+              <div class="terminal-title">bhavya@orbit-station: ~ (Interactive HUD)</div>
               <div style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent-cyan);">zsh</div>
             </div>
 
-            <div class="terminal-body">
-              <div class="terminal-line">
-                <span class="t-prompt">$</span> <span class="t-cmd">whoami</span><br>
-                <span class="t-val">Bhavya Bishnoi — B.Tech CSE (AI and ML)</span>
+            <!-- Quick Clickable Command Chips -->
+            <div class="terminal-chips-bar">
+              <button class="t-chip" data-cmd="help">help</button>
+              <button class="t-chip" data-cmd="whoami">whoami</button>
+              <button class="t-chip" data-cmd="skills">skills</button>
+              <button class="t-cmd-chip t-chip" data-cmd="projects">projects</button>
+              <button class="t-chip" data-cmd="education">education</button>
+              <button class="t-chip" data-cmd="contact">contact</button>
+              <button class="t-chip" data-cmd="clear">clear</button>
+            </div>
+
+            <div class="terminal-body" id="terminal-body">
+              <div id="terminal-history">
+                <div class="terminal-line">
+                  <span class="t-prompt">$</span> <span class="t-cmd">whoami</span><br>
+                  <span class="t-val">Bhavya Bishnoi — B.Tech CSE (AI and ML) @ LPU (CGPA: 8.60)</span>
+                </div>
+
+                <div class="terminal-line">
+                  <span class="t-prompt">$</span> <span class="t-cmd">cat education.json</span><br>
+                  <span class="t-val">{</span><br>
+                  &nbsp;&nbsp;<span class="t-highlight">"institution"</span>: <span class="t-val">"Lovely Professional University"</span>,<br>
+                  &nbsp;&nbsp;<span class="t-highlight">"degree"</span>: <span class="t-val">"B.Tech CSE (AI and ML)"</span>,<br>
+                  &nbsp;&nbsp;<span class="t-highlight">"cgpa"</span>: <span class="t-val">"8.60 / 10.0"</span>,<br>
+                  &nbsp;&nbsp;<span class="t-highlight">"period"</span>: <span class="t-val">"Since Aug 2025"</span><br>
+                  <span class="t-val">}</span>
+                </div>
+
+                <div class="terminal-line">
+                  <span class="t-prompt">$</span> <span class="t-cmd">bhavya --skills</span><br>
+                  <span class="t-val">✓ Languages: C/C++, Python, SQL</span><br>
+                  <span class="t-val">✓ Web: HTML, CSS, JavaScript</span><br>
+                  <span class="t-val">✓ Databases: MySQL, PL/SQL, MongoDB</span><br>
+                  <span class="t-val">✓ Tools: Excel, Power BI, VSCode, Git, GitHub</span>
+                </div>
+
+                <div class="terminal-line">
+                  <span class="t-prompt">$</span> <span class="t-cmd">help</span><br>
+                  <span class="t-highlight">Type any command below or click a chip: whoami, skills, projects, education, contact, clear</span>
+                </div>
               </div>
 
-              <div class="terminal-line">
-                <span class="t-prompt">$</span> <span class="t-cmd">cat education.json</span><br>
-                <span class="t-val">{</span><br>
-                &nbsp;&nbsp;<span class="t-highlight">"institution"</span>: <span class="t-val">"Lovely Professional University"</span>,<br>
-                &nbsp;&nbsp;<span class="t-highlight">"degree"</span>: <span class="t-val">"B.Tech CSE (AI and ML)"</span>,<br>
-                &nbsp;&nbsp;<span class="t-highlight">"cgpa"</span>: <span class="t-val">"8.60 / 10.0"</span>,<br>
-                &nbsp;&nbsp;<span class="t-highlight">"period"</span>: <span class="t-val">"Since Aug 2025"</span><br>
-                <span class="t-val">}</span>
-              </div>
-
-              <div class="terminal-line">
-                <span class="t-prompt">$</span> <span class="t-cmd">bhavya --skills</span><br>
-                <span class="t-val">✓ Languages: C/C++, Python, SQL</span><br>
-                <span class="t-val">✓ Web: HTML, CSS, JavaScript</span><br>
-                <span class="t-val">✓ Databases: MySQL, PL/SQL, MongoDB</span><br>
-                <span class="t-val">✓ Tools: Excel, Power BI, VSCode, Git, GitHub</span>
-              </div>
-
-              <div class="terminal-line" style="margin-bottom: 0;">
-                <span class="t-prompt">$</span> <span class="t-cmd">echo "Ready to initialize next project..."</span><br>
-                <span class="t-highlight">Ready to initialize next project...</span>
+              <!-- Interactive Input Line -->
+              <div class="terminal-interactive-line">
+                <span class="t-prompt">$</span>
+                <input id="terminal-cli-input" type="text" class="terminal-cli-input" placeholder="type a command (try: 'skills', 'projects', 'help')..." autocomplete="off" spellcheck="false">
               </div>
             </div>
           </div>

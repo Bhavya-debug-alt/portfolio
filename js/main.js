@@ -35,7 +35,10 @@ document.addEventListener('DOMContentLoaded', () => {
   // 9. Setup Contact Form & Clipboard Copy
   setupContactInteractions();
 
-  // 10. Setup Back to Top Button
+  // 10. Setup Interactive Terminal HUD
+  setupInteractiveTerminal(particleSystem);
+
+  // 11. Setup Back to Top Button
   setupBackToTop();
 });
 
@@ -486,4 +489,196 @@ function setupBackToTop() {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
   }
+}
+
+/* ==========================================================================
+   Interactive Terminal HUD Engine
+   ========================================================================== */
+
+function setupInteractiveTerminal(particleSystem) {
+  const terminalInput = document.getElementById('terminal-cli-input');
+  const historyContainer = document.getElementById('terminal-history');
+  const terminalBody = document.getElementById('terminal-body');
+  const chips = document.querySelectorAll('.t-chip');
+
+  if (!terminalInput || !historyContainer) return;
+
+  const commandHistory = [];
+  let historyIndex = -1;
+
+  const executeCommand = (cmdText) => {
+    const rawCmd = cmdText.trim();
+    if (!rawCmd) return;
+
+    commandHistory.push(rawCmd);
+    historyIndex = commandHistory.length;
+
+    const cmd = rawCmd.toLowerCase();
+    let responseHtml = '';
+
+    switch (cmd) {
+      case 'help':
+        responseHtml = `
+          <div class="t-highlight" style="margin-top: 4px;">Available System Commands:</div>
+          <div class="t-val">
+            • <strong>whoami</strong> — Developer identity &amp; academic status<br>
+            • <strong>skills</strong> — Complete technical skills list from CV<br>
+            • <strong>projects</strong> — 3 featured projects (NLP, Web, C++)<br>
+            • <strong>education</strong> — LPU degree &amp; school background<br>
+            • <strong>certificates</strong> — Infosys, Saylor &amp; Algo Arena credentials<br>
+            • <strong>achievements</strong> — Hackathons, events &amp; community projects<br>
+            • <strong>contact</strong> — Email, phone, GitHub, LinkedIn<br>
+            • <strong>zero-g</strong> / <strong>hyper</strong> / <strong>stabilized</strong> — Switch gravity engine mode<br>
+            • <strong>clear</strong> — Clear terminal history
+          </div>
+        `;
+        break;
+
+      case 'whoami':
+        responseHtml = `
+          <div class="t-val" style="margin-top: 4px;">
+            <strong>Bhavya Bishnoi</strong><br>
+            • Degree: B.Tech Computer Science and Engineering (AI &amp; ML)<br>
+            • Institution: Lovely Professional University, Phagwara, Punjab<br>
+            • Academic Standing: <strong>CGPA: 8.60</strong> (Since Aug 2025)<br>
+            • Focus: Natural Language Processing, C++ DSA/OOP, Web Engineering
+          </div>
+        `;
+        break;
+
+      case 'skills':
+        responseHtml = `
+          <div class="t-val" style="margin-top: 4px;">
+            <span style="color: var(--accent-cyan);">[Languages]:</span> C/C++, Python, SQL<br>
+            <span style="color: var(--accent-cyan);">[Web]:</span> HTML, CSS, JavaScript<br>
+            <span style="color: var(--accent-cyan);">[Databases]:</span> MySQL, PL/SQL, MongoDB<br>
+            <span style="color: var(--accent-cyan);">[Tools]:</span> Excel, Power BI, VSCode, Git, GitHub<br>
+            <span style="color: var(--accent-cyan);">[Core]:</span> DSA, Operating Systems, OOPS, DBMS, Computer Networks<br>
+            <span style="color: var(--accent-cyan);">[Soft Skills]:</span> Problem Solving, Teamwork, Leadership, Quick Learning
+          </div>
+        `;
+        break;
+
+      case 'projects':
+        responseHtml = `
+          <div class="t-val" style="margin-top: 4px;">
+            1. <strong>Fake News Detection Using NLP</strong> (Apr 2026)<br>
+            &nbsp;&nbsp;• TF-IDF, Logistic Regression/SVM vs BERT | Metrics: Precision, Recall, F1<br>
+            2. <strong>Developer Portfolio Website</strong> (Aug 2026)<br>
+            &nbsp;&nbsp;• Responsive 3D web UI with HTML, CSS, JS, Git &amp; GitHub<br>
+            3. <strong>C++ DSA &amp; OOP Projects</strong> (Aug 2026)<br>
+            &nbsp;&nbsp;• Unreal Engine 5 gameplay concepts &amp; C++ memory/OOP architectures
+          </div>
+        `;
+        break;
+
+      case 'education':
+        responseHtml = `
+          <div class="t-val" style="margin-top: 4px;">
+            🎓 <strong>Lovely Professional University</strong> (Since Aug 2025)<br>
+            &nbsp;&nbsp;B.Tech CSE (AI &amp; ML) • <strong>CGPA: 8.60</strong><br>
+            🏫 <strong>Nosegay Public School</strong> (2022 – 2024)<br>
+            &nbsp;&nbsp;Intermediate (Class XII) • <strong>86%</strong><br>
+            🏫 <strong>Nosegay Public School</strong> (2021 – 2022)<br>
+            &nbsp;&nbsp;Matriculation (Class X) • <strong>92%</strong>
+          </div>
+        `;
+        break;
+
+      case 'certificates':
+        responseHtml = `
+          <div class="t-val" style="margin-top: 4px;">
+            🏆 <strong>Algo Arena 2.0</strong> — Coding Competition (Weinnova8/TheEduCode, Apr 2026)<br>
+            🔒 <strong>Introduction to Cyber Security</strong> — Infosys (Mar 2026)<br>
+            🐍 <strong>INT108: Python Programming</strong> — Saylor Academy (Jan 2026)
+          </div>
+        `;
+        break;
+
+      case 'achievements':
+        responseHtml = `
+          <div class="t-val" style="margin-top: 4px;">
+            • Participated in college technical and coding events.<br>
+            • Completed multiple academic projects using C++ and web technologies.<br>
+            • Participated in hackathons and team-based technical activities.<br>
+            • Completed a community development project on cyber awareness.<br>
+            • Actively participated in workshops and technical learning activities.
+          </div>
+        `;
+        break;
+
+      case 'contact':
+        responseHtml = `
+          <div class="t-val" style="margin-top: 4px;">
+            📧 <strong>Email:</strong> bhavyabishnoi00029@gmail.com<br>
+            📱 <strong>Mobile:</strong> +91 9509181035<br>
+            🐙 <strong>GitHub:</strong> https://github.com/Bhavya-debug-alt<br>
+            💼 <strong>LinkedIn:</strong> https://www.linkedin.com/in/bhavya-bishnoi-481908390
+          </div>
+        `;
+        break;
+
+      case 'zero-g':
+      case 'hyper':
+      case 'stabilized':
+        if (particleSystem) {
+          particleSystem.setMode(cmd);
+          document.querySelectorAll('.gravity-btn').forEach(b => {
+            b.classList.toggle('active', b.getAttribute('data-gravity-mode') === cmd);
+          });
+        }
+        responseHtml = `<div class="t-highlight" style="margin-top: 4px;">✓ Switched gravity simulation mode to: <strong>${cmd.toUpperCase()}</strong></div>`;
+        break;
+
+      case 'clear':
+      case 'cls':
+        historyContainer.innerHTML = '';
+        terminalInput.value = '';
+        return;
+
+      default:
+        responseHtml = `<div style="color: #f87171; margin-top: 4px;">Command not recognized: '<strong>${rawCmd}</strong>'. Type <strong>help</strong> to see all available commands.</div>`;
+    }
+
+    const commandEntry = document.createElement('div');
+    commandEntry.className = 'terminal-line';
+    commandEntry.innerHTML = `
+      <span class="t-prompt">$</span> <span class="t-cmd">${rawCmd}</span>
+      ${responseHtml}
+    `;
+
+    historyContainer.appendChild(commandEntry);
+    terminalInput.value = '';
+
+    if (terminalBody) {
+      terminalBody.scrollTop = terminalBody.scrollHeight;
+    }
+  };
+
+  terminalInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      executeCommand(terminalInput.value);
+    } else if (e.key === 'ArrowUp') {
+      if (historyIndex > 0) {
+        historyIndex--;
+        terminalInput.value = commandHistory[historyIndex] || '';
+      }
+    } else if (e.key === 'ArrowDown') {
+      if (historyIndex < commandHistory.length - 1) {
+        historyIndex++;
+        terminalInput.value = commandHistory[historyIndex] || '';
+      } else {
+        historyIndex = commandHistory.length;
+        terminalInput.value = '';
+      }
+    }
+  });
+
+  chips.forEach(chip => {
+    chip.addEventListener('click', () => {
+      const cmd = chip.getAttribute('data-cmd');
+      if (cmd) executeCommand(cmd);
+    });
+  });
 }
